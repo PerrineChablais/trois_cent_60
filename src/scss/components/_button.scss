@@ -1,0 +1,82 @@
+@use "../abstracts" as *;
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 49px;
+  padding: 14px 32px;
+  font-size: rem(16px);
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid $color-ink;
+  border-radius: 55px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    color: $color-cream;
+    background-color: $color-ink;
+  }
+}
+
+.load-more {
+  display: flex;
+  justify-content: center;
+
+  &__toggle {
+    width: 100%;
+    list-style: none;
+
+    @include mq(tablet) {
+      width: auto;
+      min-width: 303px;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__less {
+    display: none;
+  }
+
+  &[open] &__more {
+    display: none;
+  }
+
+  &[open] &__less {
+    display: inline;
+  }
+
+  &--desktop {
+    @include mq-down(desktop) {
+      display: none;
+    }
+  }
+}
+
+.is-more {
+  display: none !important;
+}
+
+.is-more-mobile {
+  @include mq-down(tablet) {
+    display: none !important;
+  }
+}
+
+.is-more-mobile ~ .is-more-mobile {
+  @include mq-down(desktop) {
+    display: none !important;
+  }
+}
+
+.section:has(.load-more[open]) :is(.is-more, .is-more-mobile) {
+  display: flex !important;
+}

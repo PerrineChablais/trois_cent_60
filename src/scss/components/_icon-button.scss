@@ -1,0 +1,20 @@
+@use "../abstracts" as *;
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+}
+
+.burger {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: currentColor;
+  box-shadow:
+    0 -6px 0 currentColor,
+    0 6px 0 currentColor;
+}

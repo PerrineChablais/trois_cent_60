@@ -4,9 +4,10 @@
   "description": "Web projects starterkit for eikon students",
   "scripts": {
     "clean:output": "rimraf dist",
-    "clean:cache": "rimraf .parcel-cache",
-    "dev": "npm run clean:cache && parcel src/index.html",
-    "build": "npm run clean:output && parcel build src/index.html --public-url '.' --no-cache"
+    "clean:cache": "rimraf .parcel-cache .dev",
+    "images": "node scripts/build-images.mjs",
+    "dev": "npm run clean:cache && parcel src/index.html --dist-dir .dev",
+    "build": "npm run clean:output && parcel build src/index.html --public-url ./ --no-cache --no-source-maps"
   },
   "repository": {
     "type": "git",
@@ -30,12 +31,21 @@
     }
   },
   "devDependencies": {
+    "@parcel/transformer-sass": "^2.12.0",
     "parcel": "^2.12.0",
     "parcel-namer-rewrite": "^2.10.3-rc.2",
     "posthtml-extend": "^0.6.5",
     "posthtml-include": "^2.0.1",
     "posthtml-inline-svg": "^0.2.0",
     "rimraf": "^6.0.1",
-    "sass": "^1.69.5"
-  }
+    "sass": "^1.69.5",
+    "sharp": "^0.33.5"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "last 2 iOS versions",
+    "last 2 Edge versions"
+  ]
 }

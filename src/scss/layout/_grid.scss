@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+.container {
+  @include gutter;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px 20px;
+
+  @include mq(tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(desktop) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  &__item > * {
+    flex: 1;
+  }
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+}

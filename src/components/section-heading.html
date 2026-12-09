@@ -1,0 +1,9 @@
+<div class="section-heading {{ cls }}">
+  <h2 class="section-heading__title" id="{{ id }}">{{ title }}</h2>
+  <div class="section-heading__links">
+    <if condition="filter">
+      <a class="section-heading__link section-heading__link--filter" href="#">Filtré par disciplines</a>
+    </if>
+    <a class="section-heading__link" href="#">Voir tout<span class="visually-hidden"> : {{ title }}</span></a>
+  </div>
+</div>

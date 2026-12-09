@@ -1,0 +1,57 @@
+@use "../abstracts" as *;
+
+.section {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    padding-block: var(--section-top) var(--section-bottom);
+    @include gutter;
+  }
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding-block: 12px;
+  @include gutter;
+  @include dashed(top, bottom);
+
+  &__title {
+    font-size: rem(28px);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+
+    @include mq(desktop) {
+      font-size: rem(32px);
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__link {
+    @include link-italic;
+    text-decoration-line: none;
+    @include hover-fade;
+
+    &--filter {
+      display: none;
+
+      @include mq(desktop) {
+        display: inline;
+      }
+    }
+  }
+}
+
+.section-heading--mobile-links .section-heading__links {
+  @include mq(desktop) {
+    display: none;
+  }
+}

@@ -1,0 +1,42 @@
+$color-cream: #faf5d4;
+$color-ink: #000;
+$color-marron: #471d09;
+$color-orange: #ff6400;
+$color-macha: #87a565;
+$color-forest: #094634;
+$color-lilac: #8d97cc;
+$color-purple: #461f82;
+
+$color-ink-80: rgb(0 0 0 / 80%);
+$color-ink-65: rgb(0 0 0 / 65%);
+$color-ink-60: rgb(0 0 0 / 60%);
+$color-ink-50: rgb(0 0 0 / 50%);
+$color-footer-legal: #5c4444;
+
+$dash-color: rgb(0 0 0 / 50%);
+$dash-length: 5px;
+
+$disciplines: (
+  "cso": $color-orange,
+  "dressage": $color-purple,
+  "cci": $color-forest,
+  "voltige": $color-lilac,
+  "attelage": $color-marron,
+  "life": $color-macha,
+);
+
+$font-text: "Libre Caslon Text", georgia, "Times New Roman", serif;
+$font-condensed: "Libre Caslon Condensed", "Libre Caslon Text", georgia, serif;
+$font-display: "Libre Caslon Display", "Libre Caslon Text", georgia, serif;
+
+$breakpoints: (
+  "tablet": 580px,
+  "desktop": 1200px,
+);
+
+$content-max: 1360px;
+$gutter-mobile: 20px;
+$gutter-desktop: 40px;
+$article-max: 900px;
+
+$hover-opacity: 0.7;

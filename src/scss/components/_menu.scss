@@ -1,0 +1,120 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  color: $color-ink;
+  background-color: $color-cream;
+  border: 0;
+
+  @include mq(desktop) {
+    display: none !important;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    padding: 14px 8px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px 20px;
+    @include dashed(top);
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__label {
+    font-size: rem(13px);
+    font-style: italic;
+    line-height: 1.4;
+    color: $color-ink-60;
+  }
+
+  &__list {
+    @include dashed(top);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    font-size: rem(16px);
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+    @include dashed(bottom);
+
+    svg {
+      margin-left: auto;
+    }
+
+    &--contact {
+      @include dashed(top, bottom);
+    }
+
+    @include hover-fade("> *");
+  }
+
+  &__marker {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+
+  @each $name, $color in $disciplines {
+    &__marker--#{$name} {
+      background-color: $color;
+    }
+  }
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border: 1px solid $color-ink;
+  border-radius: 55px;
+
+  &:focus-within {
+    @include focus-ring;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    font-size: rem(16px);
+    line-height: 1.2;
+    text-transform: uppercase;
+    background: none;
+    border: 0;
+    outline: none;
+
+    &::placeholder {
+      color: $color-ink-60;
+      opacity: 1;
+    }
+
+    &::-webkit-search-cancel-button {
+      appearance: none;
+    }
+  }
+}

@@ -1,4 +1,24 @@
-@import "font";
-@import "base";
-@import "layout";
-@import "modules/example";
+@use "base/fonts";
+@use "base/reset";
+@use "base/root";
+@use "base/typography";
+
+@use "layout/site";
+@use "layout/grid";
+
+@use "components/halos";
+@use "components/icon-button";
+@use "components/header";
+@use "components/menu";
+@use "components/tag";
+@use "components/section";
+@use "components/button";
+@use "components/card";
+@use "components/une";
+@use "components/share";
+@use "components/article";
+@use "components/footer";
+@use "components/scroll-reveal";
+
+@use "pages/home" as page-home;
+@use "pages/article" as page-article;

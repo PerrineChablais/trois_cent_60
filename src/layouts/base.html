@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}" />
+    <meta name="theme-color" content="#FAF5D4" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <meta property="og:site_name" content="trois cent 60" />
+    <meta property="og:locale" content="fr_CH" />
+    <meta property="og:type" content="{{ ogType }}" />
+    <meta property="og:title" content="{{ ogTitle }}" />
+    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:image" content="og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cavalier franchissant un obstacle fleuri devant les tribunes du CHI de Genève" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <block name="meta"></block>
+
+    <link rel="stylesheet" href="scss/main.scss" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <div class="site">
+      <div class="halos halos--top" aria-hidden="true">
+        <span class="halos__blob halos__blob--macha"></span>
+        <span class="halos__blob halos__blob--lilac"></span>
+        <span class="halos__blob halos__blob--orange"></span>
+      </div>
+
+      <include src="components/header.html" locals='{"mod": "{{ headerMod }}"}'></include>
+      <include src="components/menu.html"></include>
+
+      <main id="contenu" class="site__main {{ mainClass }}">
+        <block name="content"></block>
+      </main>
+
+      <include src="components/footer.html"></include>
+
+      <div class="halos halos--bottom" aria-hidden="true">
+        <span class="halos__blob halos__blob--macha"></span>
+        <span class="halos__blob halos__blob--lilac"></span>
+        <span class="halos__blob halos__blob--lilac-left"></span>
+        <span class="halos__blob halos__blob--orange"></span>
+      </div>
+    </div>
+  </body>
+</html>

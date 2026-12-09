@@ -1,0 +1,10 @@
+@use "../abstracts" as *;
+
+:root {
+  --gutter: #{$gutter-mobile};
+  --fs-link: #{rem(13px)};
+
+  @include mq(desktop) {
+    --gutter: #{$gutter-desktop};
+  }
+}

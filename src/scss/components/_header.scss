@@ -1,0 +1,171 @@
+@use "../abstracts" as *;
+
+.site-header {
+  --header-bar-gap: 0px;
+  --header-nav-pad: 12px;
+
+  @include mq(desktop) {
+    padding-top: 40px;
+
+    &--home {
+      --header-bar-gap: 25px;
+      --header-nav-pad: 32px;
+    }
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+    padding: 14px 20px 14px 8px;
+    font-size: rem(13px);
+    line-height: 1.2;
+    text-transform: uppercase;
+
+    @include mq(desktop) {
+      gap: 20px;
+      min-height: 0;
+      margin-bottom: var(--header-bar-gap);
+      padding: 14px var(--gutter) 13px;
+      font-size: rem(16px);
+    }
+  }
+
+  &__burger,
+  &__search-button {
+    @include mq(desktop) {
+      display: none;
+    }
+  }
+
+  &__search-button {
+    margin-left: -16px;
+  }
+
+  &__contacts,
+  &__search {
+    display: none;
+
+    @include mq(desktop) {
+      display: inline-flex;
+    }
+  }
+
+  &__search {
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+  }
+
+  &__login {
+    margin-left: auto;
+    font-weight: 700;
+
+    @include mq(desktop) {
+      margin-left: 0;
+    }
+  }
+
+  &__subscribe {
+    font-family: $font-condensed;
+    font-size: rem(20px);
+    font-weight: 700;
+    line-height: 1;
+    color: $color-orange;
+  }
+
+  &__link {
+    white-space: nowrap;
+    text-decoration: none;
+    @include hover-fade;
+  }
+
+  &__brand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 12px;
+
+    &::before,
+    &::after {
+      content: "";
+      @include dashed(top, bottom);
+    }
+
+    @include mq(desktop) {
+      column-gap: 50px;
+    }
+  }
+
+  &__logo {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+
+    img {
+      width: 157px;
+      height: 72px;
+
+      @include mq(desktop) {
+        width: 294px;
+        height: 135px;
+      }
+    }
+  }
+
+  &__brand::after {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  &__nav {
+    display: none;
+
+    @include mq(desktop) {
+      display: block;
+      padding-block: var(--header-nav-pad) 12px;
+      @include dashed(bottom);
+    }
+  }
+}
+
+.nav {
+  &__list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    font-size: rem(16px);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    & + &::before {
+      content: "";
+      width: 1px;
+      height: 14px;
+      background-color: currentColor;
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    @each $name, $color in $disciplines {
+      &--#{$name}:hover {
+        color: $color;
+      }
+    }
+
+    &[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}

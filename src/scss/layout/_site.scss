@@ -1,0 +1,33 @@
+@use "../abstracts" as *;
+
+.site {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: clip;
+
+  &__main {
+    flex: 1;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 10px 16px;
+  color: $color-cream;
+  background-color: $color-ink;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}

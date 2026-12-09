@@ -1,14 +1,295 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>eikon parcel starter</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="scss/main.scss" />
-  </head>
-  <body>
-    <h1>Hello world</h1>
+<extends src="layouts/base.html" locals='{
+  "title": "trois cent 60 – Le média indépendant du sport équestre",
+  "description": "trois cent 60, le média indépendant qui regarde le sport équestre à 360° : CSO, dressage, CCI, voltige, attelage et life, du paddock aux grands concours.",
+  "ogType": "website",
+  "ogTitle": "trois cent 60 – Le média indépendant du sport équestre",
+  "headerMod": "site-header--home",
+  "mainClass": "home"
+}'>
+  <block name="content">
+    <h1 class="visually-hidden">trois cent 60, le média indépendant du sport équestre</h1>
 
-    <script src="js/main.js" type="module"></script>
-  </body>
-</html>
+    <article class="une" aria-labelledby="une-titre">
+      <picture class="une__media">
+        <source media="(min-width: 1200px)" srcset="img/une-chi-geneve-d.webp" width="900" height="520" />
+        <source media="(min-width: 721px)" srcset="img/une-chi-geneve-t.webp" width="1200" height="480" />
+        <img src="img/une-chi-geneve-m.webp" width="720" height="480" alt="Concours de saut d’obstacles sur la piste du CHI de Genève" fetchpriority="high" decoding="async" />
+      </picture>
+      <div class="une__content">
+        <div class="une__text">
+          <include src="components/tag.html" locals='{"tag": "cso", "label": "CSO"}'></include>
+          <h2 class="une__title" id="une-titre"><a class="une__link" href="article.html">CHI DE GENÈVE - 100&nbsp;ans d’innovation</a></h2>
+          <div class="une__excerpt">
+            <p>Depuis sa première édition en 1926, le CHI de Genève allie un profond respect de la tradition équestre à l’ambition de faire progresser le sport. Ce mois de décembre, le concours suisse fête son centenaire avec un programme qui reflète ces deux qualités, en réunissant épreuves historiques et formats inédits sur l’une des scènes les plus célébrées du saut d’obstacles. Organisée à Palexpo du 9 au 13 décembre, l’édition anniversaire se déploiera sur cinq jours, célébrant un siècle de réussites tout en regardant vers l’avenir.</p>
+            <p>L’édition inaugurale avait accueilli 85 cavaliers et 158 chevaux au Palais des Expositions de Genève. Au fil des décennies, les changements de site et de programme ont contribué à asseoir sa réputation internationale. L’installation aux Vernets en 1975 a précédé son entrée dans le circuit de la Coupe du monde en 1979, plaçant Genève à l’avant-garde d’un nouveau chapitre du saut d’obstacles international.</p>
+          </div>
+        </div>
+        <div class="une__foot">
+          <p class="une__date"><time datetime="2026-11-12">12 novembre 2026</time> · 2 min de lecture</p>
+          <span class="une__more" aria-hidden="true">Lire l’article →</span>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--une" aria-labelledby="a-la-une">
+      <include src="components/section-heading.html" locals='{"id": "a-la-une", "title": "À la une", "filter": true, "cls": ""}'></include>
+      <div class="section__body">
+        <ul class="card-grid" role="list">
+          <li class="card-grid__item">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "cso", "label": "CSO",
+              "title": "Interview de Sophie Hinners",
+              "excerpt": "Vous bouclez une très bonne saison, avec notamment une troisième place au Rolex Grand Prix du CHIO d’Aix-la-Chapelle et une médaille d’or par équipes aux Championnats du monde FEI. Ces réussites ont-elles fini de vous convaincre que vous faites désormais partie des tout meilleurs cavaliers au monde ?",
+              "date": "Décembre 2026", "datetime": "2026-12",
+              "imgD": "img/card-sophie-hinners-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-sophie-hinners-m.webp", "wM": 362, "hM": 240,
+              "alt": "Sophie Hinners sourit à son cheval bai qu’elle tient par la bride"
+            }'></include>
+          </li>
+          <li class="card-grid__item">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "cso", "label": "CSO",
+              "title": "Entretien avec Anastasia Bondarieva",
+              "excerpt": "Pouvez-vous nous raconter comment vous êtes venue au saut d’obstacles, et à quel moment vous avez décidé d’en faire votre métier ?",
+              "date": "Novembre 2026", "datetime": "2026-11",
+              "imgD": "img/card-anastasia-bondarieva-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-anastasia-bondarieva-m.webp", "wM": 362, "hM": 240,
+              "alt": "Cavalière en casque, souriante, sur un cheval gris"
+            }'></include>
+          </li>
+          <li class="card-grid__item">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "life", "label": "Life",
+              "title": "LE GRAND DÉMÉNAGEMENT",
+              "excerpt": "Décembre 1989, il est 7h00, les rues sont presque vides, et dans un bureau chauffé de la rue du Rhône, Yves Piaget a convoqué tout le comité du Concours Hippique International de Genève pour poser une question simple : qui est prêt à relever le défi ? Quelques heures plus tard, le destin de la manifestation était scellé : c’était l’heure du grand déménagement.",
+              "date": "Novembre 2026", "datetime": "2026-11",
+              "imgD": "img/card-grand-demenagement-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-grand-demenagement-m.webp", "wM": 362, "hM": 240,
+              "alt": "Équipe de piste en vestes vertes déplaçant des obstacles dans la halle"
+            }'></include>
+          </li>
+          <li class="card-grid__item is-more-mobile">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "cso", "label": "CSO",
+              "title": "Steve Guerdat et Martin Fuchs en chefs de file",
+              "excerpt": "Genève, le 27 octobre 2026 – Steve Guerdat et Martin Fuchs seront les fers de lance de la délégation suisse de saut d’obstacles au CHI de Genève. Établie par le chef de l’équipe de Suisse Peter van der Waaij avec le chef d’équipe de la relève Gianluca Agustoni pour ce qui est des jeunes cavaliers et des juniors, et en concertation avec les organisateurs genevois, la sélection réunit 31 cavaliers dans les Big Tour, Medium Tour et épreuves réservées aux moins de 25 ans (U25).",
+              "date": "Octobre 2026", "datetime": "2026-10",
+              "imgD": "img/card-guerdat-fuchs-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-guerdat-fuchs-m.webp", "wM": 362, "hM": 240,
+              "alt": "Steve Guerdat et Martin Fuchs assis sur une barrière en bois, l’un tenant un bouledogue"
+            }'></include>
+          </li>
+          <li class="card-grid__item is-more-mobile">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "attelage", "label": "Attelage",
+              "title": "Les meneurs prêts à enthousiasmer le public du CHI de Genève",
+              "excerpt": "Genève, le 28 octobre 2026 – À Genève, les meneurs à quatre chevaux ne se contentent pas de rivaliser d’adresse et de précision. Ils savent aussi conquérir le public sur la piste comme en marge des compétitions. Sept d’entre eux seront réunis à Palexpo pour les deux épreuves d’attelage du Concours Hippique International de Genève.",
+              "date": "Octobre 2026", "datetime": "2026-10",
+              "imgD": "img/card-meneurs-attelage-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-meneurs-attelage-m.webp", "wM": 362, "hM": 240,
+              "alt": "Meneur et grooms sur une voiture d’attelage tirée par des chevaux, devant le public"
+            }'></include>
+          </li>
+          <li class="card-grid__item is-more-mobile">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "life", "label": "Life",
+              "title": "«Comme un outdoor, mais avec un toit »",
+              "excerpt": "Aujourd’hui, pour tout connaisseur du monde du cheval, parler de Palexpo revient à parler du Concours Hippique International de Genève. L’un ne va pas sans l’autre. Et ce lieu, si magique pour les cavaliers et les spectateurs, s’impose tant par son gigantisme que son ambiance chaleureuse unique au monde.",
+              "date": "Octobre 2026", "datetime": "2026-10",
+              "imgD": "img/card-outdoor-toit-1-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-outdoor-toit-1-m.webp", "wM": 362, "hM": 240,
+              "alt": "Cavalier en veste rouge sur un cheval portant une chemise Volvo World Cup"
+            }'></include>
+          </li>
+          <li class="card-grid__item is-more">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "cso", "label": "CSO",
+              "title": "Thibaut Keller marque deux points à Giubiasco",
+              "excerpt": "",
+              "date": "Décembre 2026", "datetime": "2026-12",
+              "imgD": "img/card-thibaut-keller-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-thibaut-keller-m.webp", "wM": 362, "hM": 240,
+              "alt": "Deux cavaliers de dos entrant à cheval dans la piste par un couloir"
+            }'></include>
+          </li>
+          <li class="card-grid__item is-more">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "cso", "label": "CSO",
+              "title": "«Comme un outdoor, mais avec un toit »",
+              "excerpt": "Depuis leurs premières venues à Palexpo, l’un et l’autre ont maintes fois concouru sous la grande halle. Philippe Le Jeune s’y est toujours senti bien, comme dans un cocon, s’imposant parfois, comme en 1999 dans l’épreuve des Six-Barres, aux rênes de Valiska for Ever.",
+              "date": "Décembre 2026", "datetime": "2026-12",
+              "imgD": "img/card-outdoor-toit-3-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-outdoor-toit-3-m.webp", "wM": 362, "hM": 240,
+              "alt": "Cavalier en veste rouge sur un cheval blanc au-dessus d’un obstacle"
+            }'></include>
+          </li>
+          <li class="card-grid__item is-more">
+            <include src="components/card.html" locals='{
+              "cls": "card--media", "tag": "cso", "label": "CSO",
+              "title": "CHI DE GENÈVE - 100 ans d’innovation",
+              "excerpt": "Depuis sa première édition en 1926, le CHI de Genève allie un profond respect de la tradition équestre à l’ambition de faire progresser le sport.",
+              "date": "Novembre 2026", "datetime": "2026-11-12",
+              "imgD": "img/card-chi-geneve-palexpo-d.webp", "wD": 399, "hD": 250,
+              "imgM": "img/card-chi-geneve-palexpo-m.webp", "wM": 362, "hM": 240,
+              "alt": "Vue plongeante sur la piste en sable de Palexpo, un cavalier entre les obstacles"
+            }'></include>
+          </li>
+        </ul>
+        <include src="components/load-more.html" locals='{"cls": ""}'></include>
+      </div>
+    </section>
+
+    <section class="section section--recents" aria-labelledby="recents">
+      <include src="components/section-heading.html" locals='{"id": "recents", "title": "Récents", "filter": false, "cls": "section-heading--mobile-links"}'></include>
+      <div class="section__body">
+        <ul class="card-list recents" role="list">
+          <li>
+            <include src="components/card.html" locals='{
+              "cls": "card--row", "tag": "life", "label": "Life",
+              "title": "«Comme un outdoor, mais avec un toit »",
+              "excerpt": "Aujourd’hui, pour tout connaisseur du monde du cheval, parler de Palexpo revient à parler du Concours Hippique International de Genève. L’un ne va pas sans l’autre. Et ce lieu, si magique pour les cavaliers et les spectateurs, s’impose tant par son gigantisme que son ambiance chaleureuse unique au monde. Respectivement présents, dans ce complexe hors du commun, lors de la première et de la deuxième édition du concours, puis encore souvent par la suite, le Suisse Markus Fuchs et le Belge Philippe Le Jeune reviennent sur leurs premières impressions en foulant cette piste singulière.",
+              "date": "Décembre 2026", "datetime": "2026-12",
+              "imgD": "img/row-outdoor-toit-2.webp", "wD": 240, "hD": 219, "imgM": "",
+              "alt": "Photo d’archive en noir et blanc : quatre personnes coupent un ruban d’inauguration"
+            }'></include>
+          </li>
+          <li>
+            <include src="components/card.html" locals='{
+              "cls": "card--row", "tag": "cso", "label": "CSO",
+              "title": "«Comme un outdoor, mais avec un toit »",
+              "excerpt": "Depuis leurs premières venues à Palexpo, l’un et l’autre ont maintes fois concouru sous la grande halle. Philippe Le Jeune s’y est toujours senti bien, comme dans un cocon, s’imposant parfois, comme en 1999 dans l’épreuve des Six-Barres, aux rênes de Valiska for Ever, ex aequo avec le Suisse Christophe Barbeau, en franchissant sans pénalité les 2,01m. « Personnellement, je n’ai que de bons souvenirs ici. Et puis, il y avait souvent une épreuve rigolote comme la Chasse sans selle, par exemple », se remémore le Belge.",
+              "date": "Décembre 2026", "datetime": "2026-12",
+              "imgD": "img/row-outdoor-toit-3.webp", "wD": 240, "hD": 219, "imgM": "",
+              "alt": "Cavalier en veste rouge sur un cheval blanc au-dessus d’un obstacle"
+            }'></include>
+          </li>
+          <li>
+            <include src="components/card.html" locals='{
+              "cls": "card--row", "tag": "life", "label": "Life",
+              "title": "LE GRAND DÉMÉNAGEMENT",
+              "excerpt": "Décembre 1989, il est 7h00, les rues sont presque vides, et dans un bureau chauffé de la rue du Rhône, Yves Piaget a convoqué tout le comité du Concours Hippique International de Genève pour poser une question simple : qui est prêt à relever le défi ? Quelques heures plus tard, le destin de la manifestation était scellé : c’était l’heure du grand déménagement.",
+              "date": "Novembre 2026", "datetime": "2026-11",
+              "imgD": "img/row-grand-demenagement.webp", "wD": 240, "hD": 219, "imgM": "",
+              "alt": "Équipe de piste en vestes vertes déplaçant des obstacles dans la halle"
+            }'></include>
+          </li>
+          <li>
+            <include src="components/card.html" locals='{
+              "cls": "card--row", "tag": "life", "label": "Life",
+              "title": "«Comme un outdoor, mais avec un toit »",
+              "excerpt": "Aujourd’hui, pour tout connaisseur du monde du cheval, parler de Palexpo revient à parler du Concours Hippique International de Genève. L’un ne va pas sans l’autre. Et ce lieu, si magique pour les cavaliers et les spectateurs, s’impose tant par son gigantisme que son ambiance chaleureuse unique au monde. Respectivement présents, dans ce complexe hors du commun, lors de la première et de la deuxième édition du concours, puis encore souvent par la suite, le Suisse Markus Fuchs et le Belge Philippe Le Jeune reviennent sur leurs premières impressions en foulant cette piste singulière.",
+              "date": "Octobre 2026", "datetime": "2026-10",
+              "imgD": "img/row-outdoor-toit-4.webp", "wD": 240, "hD": 219, "imgM": "",
+              "alt": "Chevaux alignés le long d’une barrière dans un paddock"
+            }'></include>
+          </li>
+          <li class="is-more">
+            <include src="components/card.html" locals='{
+              "cls": "card--row", "tag": "cso", "label": "CSO",
+              "title": "Interview de Sophie Hinners",
+              "excerpt": "Vous bouclez une très bonne saison, avec notamment une troisième place au Rolex Grand Prix du CHIO d’Aix-la-Chapelle et une médaille d’or par équipes aux Championnats du monde FEI. Ces réussites ont-elles fini de vous convaincre que vous faites désormais partie des tout meilleurs cavaliers au monde ?",
+              "date": "Décembre 2026", "datetime": "2026-12",
+              "imgD": "img/row-sophie-hinners.webp", "wD": 240, "hD": 219, "imgM": "",
+              "alt": "Sophie Hinners sourit à son cheval bai qu’elle tient par la bride"
+            }'></include>
+          </li>
+          <li class="is-more">
+            <include src="components/card.html" locals='{
+              "cls": "card--row", "tag": "attelage", "label": "Attelage",
+              "title": "Les meneurs prêts à enthousiasmer le public du CHI de Genève",
+              "excerpt": "Genève, le 28 octobre 2026 – À Genève, les meneurs à quatre chevaux ne se contentent pas de rivaliser d’adresse et de précision. Ils savent aussi conquérir le public sur la piste comme en marge des compétitions. Sept d’entre eux seront réunis à Palexpo pour les deux épreuves d’attelage du Concours Hippique International de Genève.",
+              "date": "Octobre 2026", "datetime": "2026-10",
+              "imgD": "img/row-meneurs-attelage.webp", "wD": 240, "hD": 219, "imgM": "",
+              "alt": "Meneur et grooms sur une voiture d’attelage tirée par des chevaux, devant le public"
+            }'></include>
+          </li>
+        </ul>
+        <include src="components/load-more.html" locals='{"cls": "load-more--desktop"}'></include>
+      </div>
+    </section>
+
+    <section class="section section--selection" aria-labelledby="selection">
+      <include src="components/section-heading.html" locals='{"id": "selection", "title": "Notre sélection", "filter": false, "cls": "section-heading--mobile-links"}'></include>
+      <div class="section__body">
+        <div class="selection">
+          <div class="selection__portrait">
+            <include src="components/card.html" locals='{
+              "cls": "card--media card--portrait", "tag": "cso", "label": "CSO",
+              "title": "Thibaut Keller marque deux points à Giubiasco",
+              "excerpt": "",
+              "date": "Décembre 2026", "datetime": "2026-12",
+              "imgD": "img/portrait-thibaut-keller-d.webp", "wD": 399, "hD": 426,
+              "imgM": "img/portrait-thibaut-keller-m.webp", "wM": 362, "hM": 452,
+              "alt": "Deux cavaliers de dos entrant à cheval dans la piste par un couloir"
+            }'></include>
+          </div>
+          <ul class="card-list selection__list" role="list">
+            <li>
+              <include src="components/card.html" locals='{
+                "cls": "card--compact", "tag": "cso", "label": "CSO",
+                "title": "Interview de Sophie Hinners",
+                "excerpt": "Vous bouclez une très bonne saison, avec notamment une troisième place au Rolex Grand Prix du CHIO d’Aix-la-Chapelle et une médaille d’or par équipes aux Championnats du monde FEI.",
+                "date": "Décembre 2026", "datetime": "2026-12", "imgD": ""
+              }'></include>
+            </li>
+            <li>
+              <include src="components/card.html" locals='{
+                "cls": "card--compact", "tag": "life", "label": "Life",
+                "title": "«Comme un outdoor, mais avec un toit »",
+                "excerpt": "Aujourd’hui, pour tout connaisseur du monde du cheval, parler de Palexpo revient à parler du Concours Hippique International de Genève. L’un ne va pas sans l’autre.",
+                "date": "Octobre 2026", "datetime": "2026-10", "imgD": ""
+              }'></include>
+            </li>
+            <li>
+              <include src="components/card.html" locals='{
+                "cls": "card--compact", "tag": "attelage", "label": "Attelage",
+                "title": "Les meneurs prêts à enthousiasmer le public du CHI de Genève",
+                "excerpt": "Genève, le 28 octobre 2026 – À Genève, les meneurs à quatre chevaux ne se contentent pas de rivaliser d’adresse et de précision. Ils savent aussi conquérir le public sur la piste comme en marge des compétitions.",
+                "date": "Octobre 2026", "datetime": "2026-10", "imgD": ""
+              }'></include>
+            </li>
+          </ul>
+        </div>
+
+        <div class="selection selection--reverse selection--desktop">
+          <ul class="card-list selection__list" role="list">
+            <li>
+              <include src="components/card.html" locals='{
+                "cls": "card--compact", "tag": "cso", "label": "CSO",
+                "title": "Interview de Sophie Hinners",
+                "excerpt": "Vous bouclez une très bonne saison, avec notamment une troisième place au Rolex Grand Prix du CHIO d’Aix-la-Chapelle et une médaille d’or par équipes aux Championnats du monde FEI.",
+                "date": "Décembre 2026", "datetime": "2026-12", "imgD": ""
+              }'></include>
+            </li>
+            <li>
+              <include src="components/card.html" locals='{
+                "cls": "card--compact", "tag": "attelage", "label": "Attelage",
+                "title": "Les meneurs prêts à enthousiasmer le public du CHI de Genève",
+                "excerpt": "Genève, le 28 octobre 2026 – À Genève, les meneurs à quatre chevaux ne se contentent pas de rivaliser d’adresse et de précision.",
+                "date": "Octobre 2026", "datetime": "2026-10", "imgD": ""
+              }'></include>
+            </li>
+            <li>
+              <include src="components/card.html" locals='{
+                "cls": "card--compact", "tag": "life", "label": "Life",
+                "title": "«Comme un outdoor, mais avec un toit »",
+                "excerpt": "Aujourd’hui, pour tout connaisseur du monde du cheval, parler de Palexpo revient à parler du Concours Hippique International de Genève.",
+                "date": "Octobre 2026", "datetime": "2026-10", "imgD": ""
+              }'></include>
+            </li>
+          </ul>
+          <div class="selection__portrait">
+            <include src="components/card.html" locals='{
+              "cls": "card--media card--portrait", "tag": "life", "label": "Life",
+              "title": "«Comme un outdoor, mais avec un toit »",
+              "excerpt": "",
+              "date": "Octobre 2026", "datetime": "2026-10",
+              "imgD": "img/portrait-outdoor-toit-d.webp", "wD": 681, "hD": 426, "imgM": "",
+              "alt": "Vue aérienne d’un cavalier au galop et de son ombre sur le sable"
+            }'></include>
+          </div>
+        </div>
+      </div>
+    </section>
+  </block>
+</extends>

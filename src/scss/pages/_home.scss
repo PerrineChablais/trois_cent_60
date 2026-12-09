@@ -1,0 +1,104 @@
+@use "../abstracts" as *;
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-bottom: 64px;
+
+  @include mq(desktop) {
+    gap: 0;
+    padding-bottom: 0;
+  }
+
+  .une {
+    margin-top: 20px;
+
+    @include mq(desktop) {
+      margin-top: 88px;
+      margin-bottom: 80px;
+    }
+  }
+}
+
+.section {
+  --section-top: 32px;
+  --section-gap: 32px;
+  --section-bottom: 0px;
+
+  @include mq(desktop) {
+    --section-top: 40px;
+    --section-gap: 40px;
+    --section-bottom: 40px;
+  }
+
+  &--recents {
+    --section-top: 16px;
+    --section-gap: 0px;
+
+    @include mq(desktop) {
+      --section-top: 80px;
+      --section-gap: 80px;
+    }
+  }
+
+  &--selection {
+    --section-gap: 24px;
+
+    @include mq(desktop) {
+      --section-top: 80px;
+      --section-gap: 120px;
+      --section-bottom: 80px;
+    }
+  }
+
+  &--related {
+    @include mq(desktop) {
+      --section-top: 56px;
+      --section-gap: 56px;
+      --section-bottom: 56px;
+    }
+  }
+}
+
+.recents {
+  @include mq(desktop) {
+    gap: 40px;
+    max-width: 920px;
+  }
+}
+
+.selection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include mq(desktop) {
+    display: grid;
+    grid-template-columns: minmax(0, 440fr) minmax(0, 702fr);
+    column-gap: 16.03%;
+    align-items: start;
+
+    &--reverse {
+      grid-template-columns: minmax(0, 440fr) minmax(0, 702fr);
+
+      .selection__list {
+        grid-column: 1;
+        grid-row: 1;
+        max-width: 416px;
+      }
+
+      .selection__portrait {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+  }
+
+  &--desktop {
+    @include mq-down(desktop) {
+      display: none;
+    }
+  }
+}
+

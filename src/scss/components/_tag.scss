@@ -1,0 +1,33 @@
+@use "../abstracts" as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-self: start;
+  gap: 0.3em;
+  padding: 0.3em;
+  font-family: $font-condensed;
+  font-size: var(--tag-size, #{rem(11px)});
+  font-weight: 700;
+  line-height: 1.1;
+  color: $color-cream;
+  text-transform: uppercase;
+  background-color: $color-ink;
+
+  @include mq(desktop) {
+    font-size: var(--tag-size-desktop, #{rem(10px)});
+  }
+
+  &__badge {
+    width: 0.9em;
+    height: 0.9em;
+    flex-shrink: 0;
+  }
+
+  @each $name, $color in $disciplines {
+    &--#{$name} {
+      background-color: $color;
+    }
+  }
+}

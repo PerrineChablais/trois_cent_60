@@ -1,0 +1,208 @@
+@use "../abstracts" as *;
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include mq(desktop) {
+    gap: 10px;
+  }
+
+  &__media {
+    display: block;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+  }
+
+  &__title {
+    font-size: rem(22px);
+    line-height: 1.25;
+
+    @include mq(desktop) {
+      font-size: rem(20px);
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &:has(.card__link:focus-visible) {
+    @include focus-ring;
+  }
+
+  @include hover-fade("> *");
+
+  &__excerpt {
+    font-size: rem(16px);
+    line-height: 1.5;
+    color: $color-ink-80;
+    @include line-clamp(3);
+
+    @include mq(desktop) {
+      font-size: rem(13px);
+      line-height: 1.4;
+      color: $color-ink;
+      @include line-clamp(3);
+    }
+  }
+
+  &__date {
+    font-size: rem(12px);
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: $color-ink-60;
+
+    @include mq(desktop) {
+      font-size: rem(10px);
+      letter-spacing: 0;
+      color: $color-ink-50;
+    }
+  }
+
+  &--media &__media {
+    height: 240px;
+
+    @include mq(desktop) {
+      height: 250px;
+    }
+  }
+
+  &--media {
+    @include mq(desktop) {
+      padding: 0 20px 20px;
+      border-left: 1px solid $color-ink;
+    }
+  }
+
+  &--portrait &__media {
+    height: 452px;
+
+    @include mq(desktop) {
+      height: 426px;
+    }
+  }
+
+  &--row,
+  &--compact {
+    gap: 8px;
+    padding-block: 20px;
+    @include dashed(bottom);
+
+    .card__title {
+      font-size: rem(19px);
+      line-height: 1.3;
+    }
+
+    .card__media,
+    .card__excerpt {
+      display: none;
+    }
+
+    @include mq(desktop) {
+      display: grid;
+      column-gap: 20px;
+      row-gap: 10px;
+      background-image: none;
+      border-bottom: 1px solid $color-ink;
+
+      .card__title {
+        font-size: rem(20px);
+        line-height: 1.25;
+      }
+
+      .card__excerpt {
+        display: -webkit-box;
+      }
+    }
+  }
+
+  &--row {
+    @include mq(desktop) {
+      grid-template-columns: minmax(0, 1fr) 240px;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        "tag   media"
+        "body  media"
+        "date  media";
+      min-height: 240px;
+      padding: 0 20px 20px;
+
+      .tag {
+        grid-area: tag;
+        margin-top: 20px;
+      }
+
+      .card__body {
+        grid-area: body;
+      }
+
+      .card__date {
+        grid-area: date;
+        align-self: end;
+      }
+
+      .card__media {
+        display: block;
+        grid-area: media;
+      }
+
+      .card__excerpt {
+        @include line-clamp(5);
+      }
+    }
+  }
+
+  &--compact {
+    @include mq(desktop) {
+      grid-template-columns: 120px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "tag  body"
+        "date body";
+      padding: 20px;
+
+      .tag {
+        grid-area: tag;
+      }
+
+      .card__body {
+        grid-area: body;
+      }
+
+      .card__date {
+        grid-area: date;
+        align-self: start;
+      }
+
+      .card__excerpt {
+        @include line-clamp(2);
+      }
+    }
+  }
+}

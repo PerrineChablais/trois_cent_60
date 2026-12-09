@@ -1,0 +1,160 @@
+@use "../abstracts" as *;
+
+.une {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include mq(desktop) {
+    flex-direction: row;
+    min-height: 520px;
+    @include gutter;
+  }
+
+  &__media {
+    display: block;
+    height: 480px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+
+    @include mq(desktop) {
+      flex: 0 1 900px;
+      min-width: 0;
+      height: auto;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 var(--gutter) 6px;
+
+    @include mq(desktop) {
+      flex: 0 0 440px;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 0;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include mq(desktop) {
+      gap: 14px;
+    }
+  }
+
+  .tag {
+    --tag-size: #{rem(13px)};
+
+    @include mq(desktop) {
+      display: none;
+    }
+  }
+
+  &__title {
+    font-size: min(#{rem(34px)}, 9.3vw);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+
+    @include mq(desktop) {
+      font-family: $font-condensed;
+      font-size: rem(50px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &:has(.une__link:focus-visible) {
+    @include focus-ring;
+  }
+
+  @include hover-fade("> *");
+
+  &__excerpt {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+    font-size: rem(16px);
+    line-height: 1.5;
+    color: $color-ink-80;
+
+    p:first-child {
+      @include line-clamp(4);
+    }
+
+    p + p {
+      display: none;
+    }
+
+    @include mq(desktop) {
+      font-size: rem(13px);
+      line-height: 1.4;
+      color: $color-ink;
+
+      p:first-child {
+        display: block;
+        overflow: visible;
+      }
+
+      p + p {
+        display: block;
+      }
+    }
+  }
+
+  &__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 4px;
+
+    @include mq(desktop) {
+      padding-top: 0;
+    }
+  }
+
+  &__date {
+    font-size: rem(12px);
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: $color-ink-60;
+
+    @include mq(desktop) {
+      font-size: rem(10px);
+      letter-spacing: 0;
+      color: $color-ink-50;
+    }
+  }
+
+  &__more {
+    @include link-italic;
+  }
+}

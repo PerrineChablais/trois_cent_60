@@ -1,0 +1,26 @@
+@use "../abstracts" as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: $font-text;
+  font-size: rem(16px);
+  line-height: 1.5;
+  color: $color-ink;
+  background-color: $color-cream;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  color: $color-cream;
+  background-color: $color-ink;
+}
